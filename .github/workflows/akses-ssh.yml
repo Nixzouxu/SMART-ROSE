@@ -1,0 +1,18 @@
+name: Pasang kunci SSH laptop
+on:
+  push:
+    branches: [akses-ssh]
+jobs:
+  pasang:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Tambah kunci publik
+        env:
+          KEY: ${{ secrets.VPS_SSH_KEY }}
+          HOST: ${{ secrets.VPS_HOST }}
+          USER_VPS: ${{ secrets.VPS_USER }}
+        run: |
+          install -m 600 /dev/null key
+          printf '%s\n' "$KEY" > key
+          ssh -i key -o StrictHostKeyChecking=accept-new "$USER_VPS@$HOST" 'curl -fsS https://github.com/Nixzouxu.keys >> ~/.ssh/authorized_keys'
+          rm key
