@@ -13,6 +13,7 @@ jobs:
           USER_VPS: ${{ secrets.VPS_USER }}
         run: |
           install -m 600 /dev/null key
-          printf '%s\n' "$KEY" > key
+          printf '%s\n' "$KEY" | tr -d '\r' > key
+          ssh-keygen -y -P "" -f key > /dev/null && echo "kunci terbaca"
           ssh -i key -o StrictHostKeyChecking=accept-new "$USER_VPS@$HOST" 'curl -fsS https://github.com/Nixzouxu.keys >> ~/.ssh/authorized_keys'
           rm key
